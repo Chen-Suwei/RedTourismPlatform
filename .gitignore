@@ -42,7 +42,7 @@ deploy/Key1.pem
 deploy/*.pem
 
 # ---- Uploaded files ----
-files/*
+files/
 !files/.gitkeep
 
 # ---- Database backups ----
