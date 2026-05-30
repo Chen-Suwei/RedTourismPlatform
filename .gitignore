@@ -39,6 +39,9 @@ Thumbs.db
 *.tar.gz
 *.bak
 
+# ---- Git helper scripts ----
+.git_sanitize.*
+
 # ---- Local config (包含真实敏感信息) ----
 config/local/
 springboot/src/main/resources/application-local.yml
