@@ -48,8 +48,8 @@ springboot/src/main/resources/application-local.yml
 springboot/src/main/resources/application-local.yaml
 
 # ---- Sensitive deployment files ----
-deploy/Key1.pem
-deploy/*.pem
+*.pem
+*.key
 
 # ---- Uploaded files ----
 files/
