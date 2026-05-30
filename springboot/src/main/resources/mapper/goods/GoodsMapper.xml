@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.goods.GoodsMapper">
+
+    <select id="selectAll" resultType="com.example.entity.goods.Goods">
+        SELECT goods.*,
+        category.name AS categoryName,
+        scenic.name AS scenicName
+        FROM
+        goods
+        LEFT JOIN category ON goods.category_id = category.id
+        LEFT JOIN scenic ON goods.scenic_id = scenic.id
+        <where>
+            <if test="name != null and name != ''">AND goods.name LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="categoryId != null">AND goods.category_id = #{categoryId}</if>
+            <if test="scenicId != null">AND goods.scenic_id = #{scenicId}</if>
+            <if test="status != null">AND goods.status = #{status}</if>
+        </where>
+        ORDER BY goods.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.goods.Goods">
+        select * from `goods` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `goods` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.goods.Goods" useGeneratedKeys="true">
+        insert into `goods`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="img != null">img,</if>
+            <if test="price != null">price,</if>
+            <if test="description != null">description,</if>
+            <if test="content != null">content,</if>
+            <if test="store != null">store,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="scenicId != null">scenic_id,</if>
+            <if test="status != null">status,</if>
+            <if test="views != null">views,</if>
+            <if test="saleCount != null">sale_count,</if>
+            <if test="time != null">time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="img != null">#{img},</if>
+            <if test="price != null">#{price},</if>
+            <if test="description != null">#{description},</if>
+            <if test="content != null">#{content},</if>
+            <if test="store != null">#{store},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="scenicId != null">#{scenicId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="views != null">#{views},</if>
+            <if test="saleCount != null">#{saleCount},</if>
+            <if test="time != null">#{time},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.goods.Goods">
+        update `goods`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="store != null">
+                store = #{store},
+            </if>
+            <if test="categoryId != null">
+                category_id = #{categoryId},
+            </if>
+            <if test="scenicId != null">
+                scenic_id = #{scenicId},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="views != null">
+                views = #{views},
+            </if>
+            <if test="saleCount != null">
+                sale_count = #{saleCount},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="decreaseStore">
+        update `goods` set store = store - #{num}
+        where id = #{id} and store >= #{num}
+    </update>
+    <update id="increaseStore">
+        update `goods` set store = store + #{num} where id = #{id}
+    </update>
+    <update id="increaseSaleCount">
+        update `goods` set sale_count = sale_count + #{num} where id = #{id}
+    </update>
+    <update id="decreaseSaleCount">
+        update `goods` set sale_count = sale_count - #{num} where id = #{id}
+    </update>
+
+</mapper>

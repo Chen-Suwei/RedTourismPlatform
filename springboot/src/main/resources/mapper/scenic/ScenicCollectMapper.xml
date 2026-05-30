@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.scenic.ScenicCollectMapper">
+
+    <select id="selectAll" resultType="com.example.entity.scenic.ScenicCollect">
+        SELECT scenic_collect.*,
+        scenic.name AS scenicName,
+        scenic.cover AS scenicCover,
+        user.name AS userName
+        FROM
+        scenic_collect
+        LEFT JOIN scenic ON scenic_collect.scenic_id = scenic.id
+        LEFT JOIN user ON scenic_collect.user_id = user.id
+        <where>
+            <if test="scenicName != null and scenicName != ''">AND scenic.name LIKE CONCAT('%', #{scenicName}, '%')</if>
+            <if test="userId != null and userId != ''">AND scenic_collect.user_id = #{userId}</if>
+            <if test="scenicId != null and scenicId != ''">AND scenic_collect.scenic_id = #{scenicId}</if>
+        </where>
+        ORDER BY scenic_collect.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.scenic.ScenicCollect">
+        select * from `scenic_collect` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `scenic_collect` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.scenic.ScenicCollect" useGeneratedKeys="true">
+        insert into `scenic_collect`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="scenicId != null">scenic_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="scenicId != null">#{scenicId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.scenic.ScenicCollect">
+        update `scenic_collect`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="scenicId != null">
+                scenic_id = #{scenicId},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

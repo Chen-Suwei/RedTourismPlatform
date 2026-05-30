@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.business.AdminLogMapper">
+
+    <select id="selectAll" resultType="com.example.entity.business.AdminLog">
+        select * from `admin_log`
+        <where>
+            <if test="adminId != null">AND admin_id = #{adminId}</if>
+            <if test="action != null and action != ''">AND action LIKE CONCAT('%', #{action}, '%')</if>
+            <if test="target != null and target != ''">AND target LIKE CONCAT('%', #{target}, '%')</if>
+            <if test="adminName != null and adminName != ''">AND admin_name LIKE CONCAT('%', #{adminName}, '%')</if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.business.AdminLog">
+        select * from `admin_log` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `admin_log` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.business.AdminLog" useGeneratedKeys="true">
+        insert into `admin_log`(admin_id, admin_name, action, target, detail, ip, create_time)
+        values (#{adminId}, #{adminName}, #{action}, #{target}, #{detail}, #{ip}, #{createTime})
+    </insert>
+
+</mapper>

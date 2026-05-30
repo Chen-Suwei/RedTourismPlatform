@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.route.RouteScenicMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.entity.route.RouteScenic">
+        <id column="id" property="id" />
+        <result column="route_id" property="routeId" />
+        <result column="scenic_id" property="scenicId" />
+        <result column="order" property="order" />
+        <result column="stay" property="stay" />
+        <result column="arrive" property="arrive" />
+    </resultMap>
+
+    <resultMap id="ResultMap" type="com.example.entity.route.RouteScenic" extends="BaseResultMap">
+        <result column="scenic_name" property="scenicName" />
+        <result column="longitude" property="longitude" />
+        <result column="latitude" property="latitude" />
+        <result column="address" property="address" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, route_id, scenic_id, `order`, stay, arrive
+    </sql>
+
+    <select id="selectByRouteIdWithScenic" resultMap="ResultMap">
+        select
+            rs.*,
+            s.name as scenic_name,
+            sl.longitude,
+            sl.latitude,
+            s.address
+        from route_scenic rs
+        left join scenic s on rs.scenic_id = s.id
+        left join scenic_location sl on rs.scenic_id = sl.scenic_id
+        where rs.route_id = #{routeId}
+        order by rs.`order` asc
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into route_scenic (route_id, scenic_id, `order`, stay, arrive)
+        values (#{routeId}, #{scenicId}, #{order}, #{stay}, #{arrive})
+    </insert>
+
+    <delete id="deleteByRouteId">
+        delete from route_scenic where route_id = #{routeId}
+    </delete>
+</mapper>

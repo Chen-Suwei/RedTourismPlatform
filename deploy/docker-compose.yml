@@ -1,0 +1,57 @@
+# ============================================
+# Docker Compose - 星火之旅 (YOUR_DOMAIN)
+# ============================================
+# 架构说明：
+#   - backend: Spring Boot 后端容器
+#   - redis:   缓存服务容器
+#   - 前端由宿主机 Nginx 直接提供服务
+#   - MySQL 使用宿主机已安装的实例
+# ============================================
+
+version: '3.8'
+
+services:
+  # ---------- Redis 缓存服务 ----------
+  redis:
+    image: redis:7-alpine
+    container_name: bjredtourism-redis
+    restart: always
+    networks:
+      - bjredtourism-net
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # ---------- Spring Boot 后端 ----------
+  backend:
+    build:
+      context: ../springboot
+      dockerfile: Dockerfile
+    container_name: bjredtourism-backend
+    restart: always
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - bjredtourism-net
+    ports:
+      # 映射到宿主机 9090 端口（仅本地访问，Nginx 反向代理）
+      - "127.0.0.1:9090:9090"
+    volumes:
+      # 持久化上传的文件
+      - bjredtourism-files:/app/files
+    # 允许容器通过 host.docker.internal 访问宿主机服务（MySQL）
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+networks:
+  bjredtourism-net:
+    driver: bridge
+
+volumes:
+  redis-data:
+  bjredtourism-files:

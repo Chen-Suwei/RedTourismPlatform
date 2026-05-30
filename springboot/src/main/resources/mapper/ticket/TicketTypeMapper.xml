@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ticket.TicketTypeMapper">
+
+    <select id="selectAll" resultType="com.example.entity.ticket.TicketType">
+        SELECT ticket_type.*
+        FROM
+        ticket_type
+        <where>
+            <if test="typeCode != null and typeCode != ''">AND ticket_type.type_code LIKE CONCAT('%', #{typeCode}, '%')</if>
+            <if test="typeName != null and typeName != ''">AND ticket_type.type_name LIKE CONCAT('%', #{typeName}, '%')</if>
+        </where>
+        ORDER BY ticket_type.sort DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.ticket.TicketType">
+        select * from `ticket_type` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `ticket_type` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.ticket.TicketType" useGeneratedKeys="true">
+        insert into `ticket_type`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="typeCode != null">type_code,</if>
+            <if test="typeName != null">type_name,</if>
+            <if test="description != null">description,</if>
+            <if test="sort != null">sort,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="typeCode != null">#{typeCode},</if>
+            <if test="typeName != null">#{typeName},</if>
+            <if test="description != null">#{description},</if>
+            <if test="sort != null">#{sort},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ticket.TicketType">
+        update `ticket_type`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="typeCode != null">
+                type_code = #{typeCode},
+            </if>
+            <if test="typeName != null">
+                type_name = #{typeName},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="sort != null">
+                sort = #{sort},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

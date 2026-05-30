@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.scenic.ScenicCarouselMapper">
+
+    <select id="selectAll" resultType="com.example.entity.scenic.ScenicCarousel">
+        SELECT scenic_carousel.*, scenic.name as scenicName
+        FROM scenic_carousel
+        left join scenic on scenic_carousel.scenic_id = scenic.id
+        <where>
+            <if test="scenicName != null">AND scenic.name LIKE CONCAT('%', #{name}, '%')</if>
+        </where>
+        ORDER BY scenic_carousel.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.scenic.ScenicCarousel">
+        select * from `scenic_carousel` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `scenic_carousel` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.scenic.ScenicCarousel" useGeneratedKeys="true">
+        insert into `scenic_carousel`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="scenicId != null">scenic_id,</if>
+            <if test="img != null">img,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="scenicId != null">#{scenicId},</if>
+            <if test="img != null">#{img},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.scenic.ScenicCarousel">
+        update `scenic_carousel`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="scenicId != null">
+                scenic_id = #{scenicId},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

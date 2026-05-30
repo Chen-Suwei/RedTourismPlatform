@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.user.AdminMapper">
+
+    <select id="selectAll" resultType="com.example.entity.user.Admin">
+        SELECT admin.*,
+        scenic.name AS scenicName
+        FROM `admin`
+        LEFT JOIN scenic ON admin.scenic_id = scenic.id
+        <where>
+            <if test="name != null and name != ''"> and admin.name like concat('%', #{name}, '%')</if>
+            <if test="roleType != null and roleType != ''"> and admin.role_type = #{roleType}</if>
+        </where>
+        order by admin.id desc
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.user.Admin">
+        select * from `admin` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `admin` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.user.Admin" useGeneratedKeys="true">
+        insert into `admin`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="username != null">username,</if>
+            <if test="password != null">password,</if>
+            <if test="name != null">name,</if>
+            <if test="avatar != null">avatar,</if>
+            <if test="role != null">role,</if>
+            <if test="roleType != null">role_type,</if>
+            <if test="scenicId != null">scenic_id,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="username != null">#{username},</if>
+            <if test="password != null">#{password},</if>
+            <if test="name != null">#{name},</if>
+            <if test="avatar != null">#{avatar},</if>
+            <if test="role != null">#{role},</if>
+            <if test="roleType != null">#{roleType},</if>
+            <if test="scenicId != null">#{scenicId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.user.Admin">
+        update `admin`
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="role != null">role = #{role},</if>
+            <if test="roleType != null">role_type = #{roleType},</if>
+            <if test="scenicId != null">scenic_id = #{scenicId},</if>
+            <if test="scenicId == null">scenic_id = NULL,</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

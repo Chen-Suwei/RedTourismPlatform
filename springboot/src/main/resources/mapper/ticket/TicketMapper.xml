@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ticket.TicketMapper">
+
+    <select id="selectAll" resultType="com.example.entity.ticket.Ticket">
+        SELECT ticket.*,
+        scenic.name AS scenicName,
+        ticket_type.type_name AS ticketTypeName
+        FROM
+        ticket
+        LEFT JOIN scenic ON ticket.scenic_id = scenic.id
+        LEFT JOIN ticket_type ON ticket.ticket_type_id = ticket_type.id
+        <where>
+            <if test="scenicId != null"> AND ticket.scenic_id = #{scenicId}</if>
+            <if test="ticketTypeId != null"> AND ticket.ticket_type_id = #{ticketTypeId}</if>
+            <if test="name != null and name != ''">AND ticket.name LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="status != null and status != ''">AND ticket.status LIKE CONCAT('%', #{status}, '%')</if>
+            <if test="creatTime != null and creatTime != ''">AND ticket.creat_time LIKE CONCAT('%', #{creatTime}, '%')</if>
+            <if test="scenicName != null and scenicName != ''">AND scenic.name LIKE CONCAT('%', #{scenicName}, '%')</if>
+            <if test="ticketTypeName != null and ticketTypeName != ''">AND ticket_type.name LIKE CONCAT('%', #{ticketTypeName}, '%')</if>
+            AND (scenic.ticket != '免费')
+        </where>
+        ORDER BY ticket.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.ticket.Ticket">
+        select * from `ticket` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `ticket` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.ticket.Ticket" useGeneratedKeys="true">
+        insert into `ticket`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="scenicId != null">scenic_id,</if>
+            <if test="ticketTypeId != null">ticket_type_id,</if>
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="price != null">price,</if>
+            <if test="dailyLimit != null">daily_limit,</if>
+            <if test="advanceDays != null">advance_days,</if>
+            <if test="refundPolicy != null">refund_policy,</if>
+            <if test="status != null">status,</if>
+            <if test="creatTime != null">creat_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="scenicId != null">#{scenicId},</if>
+            <if test="ticketTypeId != null">#{ticketTypeId},</if>
+            <if test="name != null">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="price != null">#{price},</if>
+            <if test="dailyLimit != null">#{dailyLimit},</if>
+            <if test="advanceDays != null">#{advanceDays},</if>
+            <if test="refundPolicy != null">#{refundPolicy},</if>
+            <if test="status != null">#{status},</if>
+            <if test="creatTime != null">#{creatTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ticket.Ticket">
+        update `ticket`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="scenicId != null">
+                scenic_id = #{scenicId},
+            </if>
+            <if test="ticketTypeId != null">
+                ticket_type_id = #{ticketTypeId},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="price != null">
+                price = #{price},
+            </if>
+            <if test="dailyLimit != null">
+                daily_limit = #{dailyLimit},
+            </if>
+            <if test="advanceDays != null">
+                advance_days = #{advanceDays},
+            </if>
+            <if test="refundPolicy != null">
+                refund_policy = #{refundPolicy},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="creatTime != null">
+                creat_time = #{creatTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="decreaseDailyLimit">
+        update `ticket` set
+                            used_count = used_count + #{num},
+                            daily_limit = daily_limit - #{num}
+        where id = #{id} and daily_limit >= #{num}
+    </update>
+
+</mapper>

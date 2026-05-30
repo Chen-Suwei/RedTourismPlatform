@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.business.RechargeMapper">
+
+    <select id="selectAll" resultType="com.example.entity.business.Recharge">
+        SELECT recharge.*,
+        user.name AS userName
+        FROM
+        recharge
+        LEFT JOIN user ON recharge.user_id = user.id
+        <where>
+            <if test="userName != null and userName != ''">AND user.name LIKE CONCAT('%', #{userName}, '%')</if>
+            <if test="time != null and time != ''">AND recharge.time LIKE CONCAT('%', #{time}, '%')</if>
+            <if test="userId != null and userId != ''">AND recharge.user_id = #{userId}</if>
+        </where>
+        ORDER BY recharge.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.business.Recharge">
+        select * from `recharge` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `recharge` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.business.Recharge" useGeneratedKeys="true">
+        insert into `recharge`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="money != null">money,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+            <if test="type != null">type,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="money != null">#{money},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="type != null">#{type},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.business.Recharge">
+        update `recharge`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="money != null">
+                money = #{money},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

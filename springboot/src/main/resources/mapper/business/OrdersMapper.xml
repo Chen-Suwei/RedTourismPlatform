@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.business.OrdersMapper">
+
+    <select id="selectAll" resultType="com.example.entity.business.Orders">
+        SELECT orders.*,
+        user.name AS userName
+        FROM
+        orders
+        LEFT JOIN user ON orders.user_id = user.id
+        <where>
+            <if test="orderNo != null and orderNo != ''">
+                AND orders.order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+            <if test="userName != null and userName != ''">
+                AND user.name LIKE CONCAT('%', #{userName}, '%')
+            </if>
+            <if test="userId != null">
+                AND orders.user_id = #{userId}
+            </if>
+            <if test="startTime != null and startTime != ''">
+                AND orders.time >= #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                AND orders.time &lt;= #{endTime}
+            </if>
+            <!-- 订单类型筛选：根据是否存在明细表记录 -->
+            <if test="type != null and type != ''">
+                <if test="type == 'goods'">
+                    AND EXISTS (SELECT 1 FROM goods_order_detail WHERE order_id = orders.id)
+                </if>
+                <if test="type == 'ticket'">
+                    AND EXISTS (SELECT 1 FROM ticket_order_detail WHERE order_id = orders.id)
+                </if>
+            </if>
+        </where>
+        ORDER BY orders.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.business.Orders">
+        select * from `orders` where id = #{id}
+    </select>
+
+    <select id="selectByUserId" resultType="com.example.entity.business.Orders">
+        select * from `orders`
+        <where>
+            user_id = #{userId}
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+            <if test="startTime != null and startTime != ''">
+                AND time >= #{startTime}
+            </if>
+            <if test="endTime != null and endTime != ''">
+                AND time &lt;= #{endTime}
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <!-- 后台管理：分页查询订单（含配送信息） -->
+    <select id="selectPageWithDelivery" resultType="com.example.entity.business.Orders">
+        SELECT orders.*,
+        user.name AS userName
+        FROM orders
+        LEFT JOIN user ON orders.user_id = user.id
+        <where>
+            <if test="orderNo != null and orderNo != ''">
+                AND orders.order_no LIKE CONCAT('%', #{orderNo}, '%')
+            </if>
+            <if test="deliveryStatus != null and deliveryStatus != ''">
+                AND orders.delivery_status = #{deliveryStatus}
+            </if>
+            <if test="status != null and status != ''">
+                AND orders.status = #{status}
+            </if>
+        </where>
+        ORDER BY orders.id DESC
+    </select>
+
+    <delete id="deleteById">
+        delete from `orders` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.business.Orders" useGeneratedKeys="true" keyProperty="id">
+        insert into `orders`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="orderNo != null">order_no,</if>
+            <if test="total != null">total,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="status != null">status,</if>
+            <if test="time != null">time,</if>
+            <if test="deliveryName != null">delivery_name,</if>
+            <if test="deliveryPhone != null">delivery_phone,</if>
+            <if test="deliveryAddress != null">delivery_address,</if>
+            <if test="deliveryStatus != null">delivery_status,</if>
+            <if test="deliveryTime != null">delivery_time,</if>
+            <if test="signTime != null">sign_time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="orderNo != null">#{orderNo},</if>
+            <if test="total != null">#{total},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="status != null">#{status},</if>
+            <if test="time != null">#{time},</if>
+            <if test="deliveryName != null">#{deliveryName},</if>
+            <if test="deliveryPhone != null">#{deliveryPhone},</if>
+            <if test="deliveryAddress != null">#{deliveryAddress},</if>
+            <if test="deliveryStatus != null">#{deliveryStatus},</if>
+            <if test="deliveryTime != null">#{deliveryTime},</if>
+            <if test="signTime != null">#{signTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.business.Orders">
+        update `orders`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="orderNo != null">
+                order_no = #{orderNo},
+            </if>
+            <if test="total != null">
+                total = #{total},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="deliveryName != null">
+                delivery_name = #{deliveryName},
+            </if>
+            <if test="deliveryPhone != null">
+                delivery_phone = #{deliveryPhone},
+            </if>
+            <if test="deliveryAddress != null">
+                delivery_address = #{deliveryAddress},
+            </if>
+            <if test="deliveryStatus != null">
+                delivery_status = #{deliveryStatus},
+            </if>
+            <if test="deliveryTime != null">
+                delivery_time = #{deliveryTime},
+            </if>
+            <if test="signTime != null">
+                sign_time = #{signTime},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

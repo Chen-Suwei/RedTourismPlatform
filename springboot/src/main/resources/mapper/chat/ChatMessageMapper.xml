@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.chat.ChatMessageMapper">
+
+    <select id="selectByConversationId" resultType="com.example.entity.chat.ChatMessage">
+        SELECT * FROM chat_message WHERE conversation_id = #{conversationId} ORDER BY created_at ASC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.chat.ChatMessage">
+        SELECT * FROM chat_message WHERE id = #{id}
+    </select>
+
+    <delete id="deleteByConversationId">
+        DELETE FROM chat_message WHERE conversation_id = #{conversationId}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.chat.ChatMessage" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO chat_message
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="conversationId != null">conversation_id,</if>
+            <if test="role != null">role,</if>
+            <if test="content != null">content,</if>
+        </trim>
+        VALUES
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="conversationId != null">#{conversationId},</if>
+            <if test="role != null">#{role},</if>
+            <if test="content != null">#{content},</if>
+        </trim>
+    </insert>
+
+</mapper>

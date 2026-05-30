@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.goods.GoodsCarouselMapper">
+
+    <select id="selectAll" resultType="com.example.entity.goods.GoodsCarousel">
+        SELECT goods_carousel.*, goods.name as goodsName
+        FROM goods_carousel
+        left join goods on goods_carousel.goods_id = goods.id
+        <where>
+            <if test="goodsName != null">AND goods.name LIKE CONCAT('%', #{name}, '%')</if>
+        </where>
+        ORDER BY goods_carousel.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.goods.GoodsCarousel">
+        select * from `goods_carousel` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `goods_carousel` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.goods.GoodsCarousel" useGeneratedKeys="true">
+        insert into `goods_carousel`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="goodsId != null">goods_id,</if>
+            <if test="img != null">img,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="img != null">#{img},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.goods.GoodsCarousel">
+        update `goods_carousel`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="goodsId != null">
+                goods_id = #{goodsId},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

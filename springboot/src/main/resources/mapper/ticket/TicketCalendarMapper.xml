@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ticket.TicketCalendarMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.entity.ticket.TicketCalendar">
+        <id column="id" property="id"/>
+        <result column="ticket_id" property="ticketId"/>
+        <result column="date" property="date"/>
+        <result column="price" property="price"/>
+        <result column="available_count" property="availableCount"/>
+        <result column="used_count" property="usedCount"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <select id="selectByTicketId" resultMap="BaseResultMap">
+        select * from ticket_calendar where ticket_id = #{ticketId}
+    </select>
+
+    <select id="selectByTicketIdAndDate" resultMap="BaseResultMap">
+        select * from ticket_calendar where ticket_id = #{ticketId} and date = #{date}
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        select * from ticket_calendar where id = #{id}
+    </select>
+
+    <select id="selectPageByTicketId" resultMap="BaseResultMap">
+        select * from ticket_calendar
+        where ticket_id = #{ticketId}
+        <if test="dateStart != null and dateStart != ''">
+            <![CDATA[
+            AND date >= #{dateStart}
+            ]]>
+        </if>
+        <if test="dateEnd != null and dateEnd != ''">
+            <![CDATA[
+            AND date <= #{dateEnd}
+            ]]>
+        </if>
+        <if test="dayOfWeek != null and dayOfWeek != ''">
+            AND DAYOFWEEK(date) IN
+            <foreach item="d" collection="dayOfWeek.split(',')" open="(" separator="," close=")">
+                #{d}
+            </foreach>
+        </if>
+        order by date desc
+    </select>
+
+    <delete id="deleteById">
+        delete from ticket_calendar where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.ticket.TicketCalendar" useGeneratedKeys="true" keyProperty="id">
+        insert into ticket_calendar
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ticketId != null">ticket_id,</if>
+            <if test="date != null">date,</if>
+            <if test="price != null">price,</if>
+            <if test="availableCount != null">available_count,</if>
+            <if test="usedCount != null">used_count,</if>
+            <if test="status != null">status,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="ticketId != null">#{ticketId},</if>
+            <if test="date != null">#{date},</if>
+            <if test="price != null">#{price},</if>
+            <if test="availableCount != null">#{availableCount},</if>
+            <if test="usedCount != null">#{usedCount},</if>
+            <if test="status != null">#{status},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.ticket.TicketCalendar">
+        update ticket_calendar
+        <set>
+            <if test="ticketId != null">ticket_id = #{ticketId},</if>
+            <if test="date != null">date = #{date},</if>
+            <if test="price != null">price = #{price},</if>
+            <if test="availableCount != null">available_count = #{availableCount},</if>
+            <if test="usedCount != null">used_count = #{usedCount},</if>
+            <if test="status != null">status = #{status},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <!-- 乐观锁扣减库存：先查后扣，同时更新 used_count -->
+    <update id="decreaseAvailableCount">
+        update ticket_calendar
+        set available_count = available_count - #{num},
+            used_count = used_count + #{num}
+        where id = #{id}
+          and available_count >= #{num}
+          and available_count = #{oldAvailable}
+    </update>
+</mapper>

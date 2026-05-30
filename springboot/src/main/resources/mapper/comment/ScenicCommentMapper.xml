@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.comment.ScenicCommentMapper">
+
+    <select id="selectAll" resultType="com.example.entity.comment.ScenicComment">
+        SELECT scenic_comment.*,
+        user.name AS userName,
+        user.avatar AS userAvatar,
+        scenic.name AS scenicName,
+        scenic.cover AS scenicCover
+        FROM
+        scenic_comment
+        LEFT JOIN user ON scenic_comment.user_id = user.id
+        LEFT JOIN scenic ON scenic_comment.scenic_id = scenic.id
+        <where>
+            <if test="score != null">AND scenic_comment.score = #{score}</if>
+            <if test="content != null and content != ''">AND scenic_comment.content LIKE CONCAT('%', #{content}, '%')</if>
+            <if test="userId != null"> AND scenic_comment.user_id = #{userId}</if>
+            <if test="time != null and time != ''">AND scenic_comment.time LIKE CONCAT('%', #{time}, '%')</if>
+            <if test="scenicId != null"> AND scenic_comment.scenic_id = #{scenicId}</if>
+            <if test="userName != null and userName != ''">AND user.name LIKE CONCAT('%', #{userName}, '%')</if>
+            <if test="scenicName != null and scenicName != ''">AND scenic.name LIKE CONCAT('%', #{scenicName}, '%')</if>
+        </where>
+        ORDER BY scenic_comment.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.comment.ScenicComment">
+        select * from `scenic_comment` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `scenic_comment` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.comment.ScenicComment" useGeneratedKeys="true">
+        insert into `scenic_comment`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="score != null">score,</if>
+            <if test="content != null">content,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+            <if test="scenicId != null">scenic_id,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="score != null">#{score},</if>
+            <if test="content != null">#{content},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="scenicId != null">#{scenicId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.comment.ScenicComment">
+        update `scenic_comment`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="score != null">
+                score = #{score},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="scenicId != null">
+                scenic_id = #{scenicId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

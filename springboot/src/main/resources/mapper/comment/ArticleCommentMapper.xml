@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.comment.ArticleCommentMapper">
+
+    <select id="selectAll" resultType="com.example.entity.comment.ArticleComment">
+        SELECT article_comment.*,
+        user.name AS userName,
+        user.avatar AS userAvatar,
+        article.title AS articleTitle,
+        article.cover AS articleCover
+        FROM
+        article_comment
+        LEFT JOIN user ON article_comment.user_id = user.id
+        LEFT JOIN article ON article_comment.article_id = article.id
+        <where>
+            <if test="score != null">AND article_comment.score = #{score}</if>
+            <if test="content != null and content != ''">AND article_comment.content LIKE CONCAT('%', #{content}, '%')</if>
+            <if test="userId != null"> AND article_comment.user_id = #{userId}</if>
+            <if test="time != null and time != ''">AND article_comment.time LIKE CONCAT('%', #{time}, '%')</if>
+            <if test="articleId != null"> AND article_comment.article_id = #{articleId}</if>
+            <if test="userName != null and userName != ''">AND user.name LIKE CONCAT('%', #{userName}, '%')</if>
+            <if test="articleTitle != null and articleTitle != ''">AND article.title LIKE CONCAT('%', #{articleTitle}, '%')</if>
+        </where>
+        ORDER BY article_comment.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.comment.ArticleComment">
+        select * from `article_comment` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `article_comment` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.comment.ArticleComment" useGeneratedKeys="true">
+        insert into `article_comment`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="score != null">score,</if>
+            <if test="content != null">content,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+            <if test="articleId != null">article_id,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="score != null">#{score},</if>
+            <if test="content != null">#{content},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+            <if test="articleId != null">#{articleId},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.comment.ArticleComment">
+        update `article_comment`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="score != null">
+                score = #{score},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+            <if test="articleId != null">
+                article_id = #{articleId},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

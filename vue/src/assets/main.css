@@ -1,0 +1,65 @@
+/* src/assets/main.css */
+
+/* 导入外部字体 */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* 定义字体变量 */
+:root {
+    /* 品牌字体变量 */
+    --font-brand-chinese: 'Source Han Serif', '思源宋体', 'Noto Serif SC', 'SimSun', '宋体', serif;
+    --font-brand-chinese-sans: 'Source Han Sans', '思源黑体', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', '微软雅黑', sans-serif;
+    --font-brand-english: 'Montserrat', 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* 字重变量 */
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+
+    /* 字号变量（可选） */
+    --font-size-xs: 0.75rem;   /* 12px */
+    --font-size-sm: 0.875rem;  /* 14px */
+    --font-size-base: 1rem;     /* 16px */
+    --font-size-lg: 1.125rem;   /* 18px */
+    --font-size-xl: 1.25rem;    /* 20px */
+    --font-size-2xl: 1.5rem;    /* 24px */
+    --font-size-3xl: 1.875rem;  /* 30px */
+    --font-size-4xl: 2.25rem;   /* 36px */
+}
+
+/* 全局字体设置 */
+html {
+    font-family: var(--font-brand-chinese-sans), var(--font-brand-english);
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333333;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* 标题字体 */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-brand-chinese), var(--font-brand-english);
+    font-weight: var(--font-weight-bold);
+    line-height: 1.2;
+    color: #333333;
+}
+
+/* 品牌特定元素 */
+.brand-title {
+    font-family: var(--font-brand-chinese), var(--font-brand-english);
+    font-weight: var(--font-weight-bold);
+}
+
+.brand-slogan {
+    font-family: var(--font-brand-chinese-sans), var(--font-brand-english);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: 0.05em;
+}
+
+/* 代码字体 */
+code, pre {
+    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+}

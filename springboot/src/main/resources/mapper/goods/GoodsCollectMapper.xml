@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.goods.GoodsCollectMapper">
+
+    <select id="selectAll" resultType="com.example.entity.goods.GoodsCollect">
+        SELECT goods_collect.*,
+        goods.name AS goodsName,
+        goods.img AS goodsImg,
+        goods.price AS goodsPrice,
+        user.name AS userName
+        FROM
+        goods_collect
+        LEFT JOIN goods ON goods_collect.goods_id = goods.id
+        LEFT JOIN user ON goods_collect.user_id = user.id
+        <where>
+            <if test="goodsName != null and goodsName != ''">AND goods.name LIKE CONCAT('%', #{goodsName}, '%')</if>
+            <if test="userId != null and userId != ''">AND goods_collect.user_id = #{userId}</if>
+            <if test="goodsId != null and goodsId != ''">AND goods_collect.goods_id = #{goodsId}</if>
+        </where>
+        ORDER BY goods_collect.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.goods.GoodsCollect">
+        select * from `goods_collect` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `goods_collect` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.goods.GoodsCollect" useGeneratedKeys="true">
+        insert into `goods_collect`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="goodsId != null">goods_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="time != null">time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="time != null">#{time},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.goods.GoodsCollect">
+        update `goods_collect`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="goodsId != null">
+                goods_id = #{goodsId},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

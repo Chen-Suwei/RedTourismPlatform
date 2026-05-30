@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.scenic.ThemeMapper">
+
+    <select id="selectAll" resultType="com.example.entity.scenic.Theme">
+        SELECT theme.*
+        FROM
+        theme
+        <where>
+            <if test="name != null and name != ''">AND theme.name LIKE CONCAT('%', #{name}, '%')</if>
+        </where>
+        ORDER BY theme.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.scenic.Theme">
+        select * from `theme` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `theme` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.scenic.Theme" useGeneratedKeys="true">
+        insert into `theme`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.scenic.Theme">
+        update `theme`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

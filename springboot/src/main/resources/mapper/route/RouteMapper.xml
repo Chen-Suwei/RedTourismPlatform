@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.route.RouteMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.entity.route.Route">
+        <id column="id" property="id" />
+        <result column="user_id" property="userId" />
+        <result column="name" property="name" />
+        <result column="cover" property="cover" />
+        <result column="created_time" property="createdTime" />
+        <result column="visit_count" property="visitCount" />
+        <result column="description" property="description" />
+        <result column="mode" property="mode" />
+        <result column="hours" property="hours" />
+        <result column="distance" property="distance" />
+        <result column="status" property="status" />
+        <result column="recommend" property="recommend" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, user_id, name, created_time, visit_count, description, mode, hours, distance, status, recommend
+    </sql>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from route
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="mode != null and mode != ''">
+                and mode = #{mode}
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+            <if test="recommend != null and recommend != ''">
+                and recommend = #{recommend}
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from route
+        where id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        insert into route (user_id, name, cover, created_time, visit_count, description, mode, hours, distance, status, recommend)
+        values (#{userId}, #{name}, #{cover}, #{createdTime}, #{visitCount}, #{description}, #{mode}, #{hours}, #{distance}, #{status}, #{recommend})
+    </insert>
+
+    <update id="updateById">
+        update route
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="cover != null">cover = #{cover},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="mode != null">mode = #{mode},</if>
+            <if test="hours != null">hours = #{hours},</if>
+            <if test="distance != null">distance = #{distance},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="recommend != null">recommend = #{recommend},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+    <update id="increaseVisitCount">
+        update route set visit_count = ifnull(visit_count, 0) + 1
+        where id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        delete from route where id = #{id}
+    </delete>
+
+    <select id="selectByUser" resultMap="BaseResultMap">
+        select <include refid="Base_Column_List" />
+        from route
+        <where>
+            user_id = #{userId}
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+            <if test="mode != null and mode != ''">
+                and mode = #{mode}
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+        </where>
+        order by id desc
+    </select>
+</mapper>

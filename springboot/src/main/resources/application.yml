@@ -1,0 +1,44 @@
+server:
+  port: 9090
+
+# 数据库配置
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: code2026_user
+    password: YOUR_MYSQL_PASSWORD
+    url: jdbc:mysql://localhost:3306/code2026?useUnicode=true&characterEncoding=utf-8&allowMultiQueries=true&useSSL=false&serverTimezone=GMT%2b8&allowPublicKeyRetrieval=true
+  servlet:
+    multipart:
+      max-file-size: 1024MB
+      max-request-size: 1024MB
+      file-size-threshold: 2KB
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password:
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 1
+
+# 配置mybatis实体和xml映射
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+
+# 高德地图配置
+amap:
+  key: YOUR_AMAP_KEY
+
+deepseek:
+  api-key: YOUR_DEEPSEEK_API_KEY
+  api-url: https://api.deepseek.com/v1/chat/completions
+  model: deepseek-chat
+
+fileBaseUrl: http://localhost

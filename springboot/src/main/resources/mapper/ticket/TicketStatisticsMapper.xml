@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.ticket.TicketStatisticsMapper">
+
+    <!-- 总售票数和总销售额（基于已支付订单） -->
+    <select id="selectTotalSummary" resultType="java.util.Map">
+        SELECT
+        COALESCE(SUM(tod.num), 0) AS totalTickets,
+        COALESCE(SUM(o.total), 0) AS totalRevenue
+        FROM ticket_order_detail tod
+        JOIN orders o ON tod.order_id = o.id
+        LEFT JOIN ticket t ON tod.ticket_id = t.id
+        LEFT JOIN ticket_type tt ON t.ticket_type_id = tt.id
+        WHERE o.status = '已支付'
+        <if test="scenicId != null"> AND t.scenic_id = #{scenicId} </if>
+        <if test="ticketTypeId != null"> AND t.ticket_type_id = #{ticketTypeId} </if>
+        <if test="dateStart != null and dateStart != ''"> AND tod.visit_date >= #{dateStart} </if>
+        <if test="dateEnd != null and dateEnd != ''"> AND tod.visit_date &lt;= #{dateEnd} </if>
+    </select>
+
+    <!-- 每日售票趋势 -->
+    <select id="selectDailySummary" resultType="java.util.Map">
+        SELECT
+        tod.visit_date AS date,
+        SUM(tod.num) AS tickets,
+        SUM(o.total) AS revenue
+        FROM ticket_order_detail tod
+        JOIN orders o ON tod.order_id = o.id
+        LEFT JOIN ticket t ON tod.ticket_id = t.id
+        LEFT JOIN ticket_type tt ON t.ticket_type_id = tt.id
+        WHERE o.status = '已支付'
+        <if test="scenicId != null"> AND t.scenic_id = #{scenicId} </if>
+        <if test="ticketTypeId != null"> AND t.ticket_type_id = #{ticketTypeId} </if>
+        <if test="dateStart != null and dateStart != ''"> AND tod.visit_date >= #{dateStart} </if>
+        <if test="dateEnd != null and dateEnd != ''"> AND tod.visit_date &lt;= #{dateEnd} </if>
+        GROUP BY tod.visit_date
+        ORDER BY tod.visit_date
+    </select>
+
+    <!-- 按景点汇总 -->
+    <select id="selectScenicSummary" resultType="java.util.Map">
+        SELECT
+        s.name AS scenicName,
+        SUM(tod.num) AS tickets,
+        SUM(o.total) AS revenue
+        FROM ticket_order_detail tod
+        JOIN orders o ON tod.order_id = o.id
+        JOIN ticket t ON tod.ticket_id = t.id
+        JOIN scenic s ON t.scenic_id = s.id
+        WHERE o.status = '已支付'
+        <if test="scenicId != null"> AND t.scenic_id = #{scenicId} </if>
+        <if test="ticketTypeId != null"> AND t.ticket_type_id = #{ticketTypeId} </if>
+        <if test="dateStart != null and dateStart != ''"> AND tod.visit_date >= #{dateStart} </if>
+        <if test="dateEnd != null and dateEnd != ''"> AND tod.visit_date &lt;= #{dateEnd} </if>
+        GROUP BY t.scenic_id
+        ORDER BY revenue DESC
+    </select>
+
+    <!-- 按门票类型汇总 -->
+    <select id="selectTypeSummary" resultType="java.util.Map">
+        SELECT
+        tt.type_name AS typeName,
+        SUM(tod.num) AS tickets,
+        SUM(o.total) AS revenue
+        FROM ticket_order_detail tod
+        JOIN orders o ON tod.order_id = o.id
+        JOIN ticket t ON tod.ticket_id = t.id
+        JOIN ticket_type tt ON t.ticket_type_id = tt.id
+        WHERE o.status = '已支付'
+        <if test="scenicId != null"> AND t.scenic_id = #{scenicId} </if>
+        <if test="ticketTypeId != null"> AND t.ticket_type_id = #{ticketTypeId} </if>
+        <if test="dateStart != null and dateStart != ''"> AND tod.visit_date >= #{dateStart} </if>
+        <if test="dateEnd != null and dateEnd != ''"> AND tod.visit_date &lt;= #{dateEnd} </if>
+        GROUP BY t.ticket_type_id
+        ORDER BY revenue DESC
+    </select>
+
+</mapper>

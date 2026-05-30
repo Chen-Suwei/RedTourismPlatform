@@ -1,0 +1,51 @@
+# ============================================
+# 星火之旅 - Git 忽略规则
+# ============================================
+
+# ---- Java / Maven ----
+springboot/target/
+springboot/*.jar
+springboot/*.war
+springboot/*.iml
+*.class
+*.jar
+*.war
+
+# ---- Node / Vue ----
+vue/node_modules/
+vue/dist/
+vue/.vite/
+
+# ---- IDE ----
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+*.log
+
+# ---- Local config (包含真实敏感信息) ----
+config/local/
+springboot/src/main/resources/application-local.yml
+springboot/src/main/resources/application-local.yaml
+
+# ---- Sensitive deployment files ----
+deploy/Key1.pem
+deploy/*.pem
+
+# ---- Uploaded files ----
+files/*
+!files/.gitkeep
+
+# ---- Database backups ----
+*.sql.bak
+code2026_full.sql
+code2026_sync.sql

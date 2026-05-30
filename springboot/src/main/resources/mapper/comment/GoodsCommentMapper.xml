@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.comment.GoodsCommentMapper">
+
+    <select id="selectAll" resultType="com.example.entity.comment.GoodsComment">
+        SELECT goods_comment.*,
+        user.name AS userName,
+        user.avatar AS userAvatar,
+        goods.name AS goodsName,
+        goods.img AS goodsImg
+        FROM
+        goods_comment
+        LEFT JOIN user ON goods_comment.user_id = user.id
+        LEFT JOIN goods ON goods_comment.goods_id = goods.id
+        <where>
+            <if test="goodsId != null">AND goods_comment.goods_id = #{goodsId}</if>
+            <if test="orderId != null">AND goods_comment.order_id = #{orderId}</if>
+            <if test="userId != null">AND goods_comment.user_id = #{userId}</if>
+            <if test="score != null">AND goods_comment.score = #{score}</if>
+            <if test="content != null and content != ''">AND goods_comment.content LIKE CONCAT('%', #{content}, '%')</if>
+            <if test="userName != null and userName != ''">AND user.name LIKE CONCAT('%', #{userName}, '%')</if>
+            <if test="goodsName != null and goodsName != ''">AND goods.name LIKE CONCAT('%', #{goodsName}, '%')</if>
+        </where>
+        ORDER BY goods_comment.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.comment.GoodsComment">
+        select * from `goods_comment` where id = #{id}
+    </select>
+
+    <select id="selectByGoodsId" resultType="com.example.entity.comment.GoodsComment">
+        SELECT goods_comment.*,
+        user.name AS userName,
+        user.avatar AS userAvatar
+        FROM goods_comment
+        LEFT JOIN user ON goods_comment.user_id = user.id
+        WHERE goods_comment.goods_id = #{goodsId}
+        ORDER BY goods_comment.id DESC
+    </select>
+
+    <select id="selectByOrderId" resultType="com.example.entity.comment.GoodsComment">
+        select * from `goods_comment` where order_id = #{orderId}
+    </select>
+
+    <select id="selectByUserAndGoods" resultType="com.example.entity.comment.GoodsComment">
+        select * from `goods_comment`
+        where user_id = #{param1} and goods_id = #{param2} and order_id = #{param3}
+    </select>
+
+    <delete id="deleteById">
+        delete from `goods_comment` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.comment.GoodsComment" useGeneratedKeys="true">
+        insert into `goods_comment`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="goodsId != null">goods_id,</if>
+            <if test="orderId != null">order_id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="score != null">score,</if>
+            <if test="content != null">content,</if>
+            <if test="time != null">time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="goodsId != null">#{goodsId},</if>
+            <if test="orderId != null">#{orderId},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="score != null">#{score},</if>
+            <if test="content != null">#{content},</if>
+            <if test="time != null">#{time},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.comment.GoodsComment">
+        update `goods_comment`
+        <set>
+            <if test="goodsId != null">goods_id = #{goodsId},</if>
+            <if test="orderId != null">order_id = #{orderId},</if>
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="score != null">score = #{score},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="time != null">time = #{time},</if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

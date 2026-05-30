@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.CheckInMapper">
+
+    <select id="selectAll" resultType="com.example.entity.CheckIn">
+        SELECT check_in.*,
+        user.name AS userName,
+        user.avatar AS userAvatar,
+        scenic.name AS scenicName
+        FROM
+        check_in
+        LEFT JOIN user ON check_in.user_id = user.id
+        LEFT JOIN scenic ON check_in.scenic_id = scenic.id
+        <where>
+            <if test="userId != null"> AND check_in.user_id = #{userId}</if>
+            <if test="scenicId != null"> AND check_in.scenic_id = #{scenicId}</if>
+            <if test="img != null and img != ''">AND check_in.img LIKE CONCAT('%', #{img}, '%')</if>
+            <if test="time != null and time != ''">AND check_in.time LIKE CONCAT('%', #{time}, '%')</if>
+            <if test="userName != null and userName != ''">AND user.name LIKE CONCAT('%', #{userName}, '%')</if>
+            <if test="scenicName != null and scenicName != ''">AND scenic.name LIKE CONCAT('%', #{scenicName}, '%')</if>
+        </where>
+        ORDER BY check_in.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.CheckIn">
+        select * from `checkIn` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `checkIn` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.CheckIn" useGeneratedKeys="true">
+        insert into `check_in`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="userId != null">user_id,</if>
+            <if test="scenicId != null">scenic_id,</if>
+            <if test="img != null">img,</if>
+            <if test="content != null">content,</if>
+            <if test="time != null">time,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="userId != null">#{userId},</if>
+            <if test="scenicId != null">#{scenicId},</if>
+            <if test="img != null">#{img},</if>
+            <if test="content != null">#{content},</if>
+            <if test="time != null">#{time},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.CheckIn">
+        update `check_in`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="userId != null">
+                user_id = #{userId},
+            </if>
+            <if test="scenicId != null">
+                scenic_id = #{scenicId},
+            </if>
+            <if test="img != null">
+                img = #{img},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="time != null">
+                time = #{time},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

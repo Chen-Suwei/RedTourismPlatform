@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.scenic.ScenicAdminLinkMapper">
+
+    <select id="selectAll" resultType="com.example.entity.scenic.ScenicAdminLink">
+        SELECT sal.*, scenic.name AS scenicName, admin.name AS adminName
+        FROM scenic_admin_link sal
+        LEFT JOIN scenic ON sal.scenic_id = scenic.id
+        LEFT JOIN admin ON sal.admin_id = admin.id
+        <where>
+            <if test="scenicId != null">AND sal.scenic_id = #{scenicId}</if>
+            <if test="adminId != null">AND sal.admin_id = #{adminId}</if>
+        </where>
+        ORDER BY sal.id DESC
+    </select>
+
+    <select id="selectByScenicId" resultType="com.example.entity.scenic.ScenicAdminLink">
+        SELECT sal.*, admin.name AS adminName
+        FROM scenic_admin_link sal
+        LEFT JOIN admin ON sal.admin_id = admin.id
+        WHERE sal.scenic_id = #{scenicId}
+    </select>
+
+    <select id="selectByAdminId" resultType="com.example.entity.scenic.ScenicAdminLink">
+        SELECT sal.*, scenic.name AS scenicName
+        FROM scenic_admin_link sal
+        LEFT JOIN scenic ON sal.scenic_id = scenic.id
+        WHERE sal.admin_id = #{adminId}
+    </select>
+
+    <delete id="deleteById">
+        delete from `scenic_admin_link` where id = #{id}
+    </delete>
+
+    <delete id="deleteByScenicId">
+        delete from `scenic_admin_link` where scenic_id = #{scenicId}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.scenic.ScenicAdminLink" useGeneratedKeys="true">
+        insert into `scenic_admin_link`(scenic_id, admin_id, create_time)
+        values (#{scenicId}, #{adminId}, #{createTime})
+    </insert>
+
+</mapper>

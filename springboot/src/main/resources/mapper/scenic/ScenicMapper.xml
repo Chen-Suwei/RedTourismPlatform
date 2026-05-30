@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.scenic.ScenicMapper">
+
+    <select id="selectAll" resultType="com.example.entity.scenic.Scenic">
+        SELECT scenic.*,
+               theme.name AS themeName
+        FROM scenic
+        LEFT JOIN theme ON scenic.theme_id = theme.id
+        <where>
+            <if test="name != null and name != ''">AND scenic.name LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="themeId != null">AND scenic.theme_id = #{themeId}</if>
+        </where>
+        ORDER BY scenic.id DESC
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM scenic
+        <where>
+            <if test="name != null and name != ''">AND name LIKE CONCAT('%', #{name}, '%')</if>
+            <if test="themeId != null">AND theme_id = #{themeId}</if>
+        </where>
+    </select>
+
+    <select id="selectAvgRatingGroupByScenic" resultType="java.util.LinkedHashMap">
+        SELECT scenic_id, ROUND(AVG(score), 1) AS avg_score
+        FROM scenic_comment
+        GROUP BY scenic_id
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.scenic.Scenic">
+        select * from `scenic` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `scenic` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.scenic.Scenic" useGeneratedKeys="true">
+        insert into `scenic`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="name != null">name,</if>
+            <if test="description != null">description,</if>
+            <if test="content != null">content,</if>
+            <if test="address != null">address,</if>
+            <if test="themeId != null">theme_id,</if>
+            <if test="opentime != null">opentime,</if>
+            <if test="ticket != null">ticket,</if>
+            <if test="cover != null">cover,</if>
+            <if test="vrUrl != null">vr_url,</if>
+            <if test="videoUrl != null">video_url,</if>
+            <if test="rating != null">rating,</if>
+            <if test="visitCount != null">visit_count,</if>
+            <if test="recommend != null">recommend,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="name != null">#{name},</if>
+            <if test="description != null">#{description},</if>
+            <if test="content != null">#{content},</if>
+            <if test="address != null">#{address},</if>
+            <if test="themeId != null">#{themeId},</if>
+            <if test="opentime != null">#{opentime},</if>
+            <if test="ticket != null">#{ticket},</if>
+            <if test="cover != null">#{cover},</if>
+            <if test="vrUrl != null">#{vrUrl},</if>
+            <if test="videoUrl != null">#{videoUrl},</if>
+            <if test="rating != null">#{rating},</if>
+            <if test="visitCount != null">#{visitCount},</if>
+            <if test="recommend != null">#{recommend},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.scenic.Scenic">
+        update `scenic`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="description != null">
+                description = #{description},
+            </if>
+            <if test="content != null">
+                content = #{content},
+            </if>
+            <if test="address != null">
+                address = #{address},
+            </if>
+            <if test="themeId != null">
+                theme_id = #{themeId},
+            </if>
+            <if test="opentime != null">
+                opentime = #{opentime},
+            </if>
+            <if test="ticket != null">
+                ticket = #{ticket},
+            </if>
+            <if test="cover != null">
+                cover = #{cover},
+            </if>
+            <if test="vrUrl != null">
+                vr_url = #{vrUrl},
+            </if>
+            <if test="videoUrl != null">
+                video_url = #{videoUrl},
+            </if>
+            <if test="rating != null">
+                rating = #{rating},
+            </if>
+            <if test="visitCount != null">
+                visit_count = #{visitCount},
+            </if>
+            <if test="recommend != null">
+                recommend = #{recommend},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>

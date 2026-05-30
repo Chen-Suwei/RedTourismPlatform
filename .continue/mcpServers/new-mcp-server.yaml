@@ -1,0 +1,15 @@
+name: MySQL Database Server
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: mysql
+    command: node
+    args:
+      - "D:/GraduationProject/graduate2026/code2026/vue/node_modules/@benborla29/mcp-server-mysql/dist/index.js"
+    env:
+      MYSQL_HOST: "127.0.0.1"
+      MYSQL_PORT: "3306"
+      MYSQL_USER: "root"
+      MYSQL_PASSWORD: "csw13852942359*"
+      MYSQL_DATABASE: "code2026"
+    timeout: 120000

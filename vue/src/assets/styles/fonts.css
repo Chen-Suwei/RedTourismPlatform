@@ -1,0 +1,59 @@
+/* ===== 1. 字体变量定义 ===== */
+:root {
+    /* 品牌字体栈 - 确保任何系统都有合适的字体 */
+    --font-brand-primary:
+        /* 首选品牌字体 */
+            'Montserrat', 'Source Han Sans',
+                /* 系统字体回退 */
+            -apple-system, BlinkMacSystemFont,
+            'Segoe UI', 'PingFang SC', 'Microsoft YaHei',
+            'WenQuanYi Micro Hei', 'Helvetica Neue', 'Arial',
+                /* 通用兜底 */
+            sans-serif;
+
+    --font-brand-secondary:
+        /* 衬线字体栈 */
+            'Source Han Serif', 'Noto Serif SC',
+            'Songti SC', 'SimSun', 'Times New Roman',
+            'Georgia', '宋体',
+                /* 通用兜底 */
+            serif;
+
+    /* 系统默认字体（最安全） */
+    --font-system:
+            -apple-system, BlinkMacSystemFont,
+            'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+            'Cantarell', 'Fira Sans', 'Droid Sans',
+            'Helvetica Neue', 'PingFang SC', 'Microsoft YaHei',
+            'WenQuanYi Micro Hei',
+            sans-serif;
+}
+
+/* ===== 2. 全局基础设置 ===== */
+html {
+    /* 必须指定通用字体族作为最终兜底 */
+    font-family: var(--font-brand-primary);
+    /* 或直接使用系统默认 */
+    /* font-family: var(--font-system); */
+}
+
+/* ===== 3. 确保所有元素继承字体 ===== */
+body, div, p, span, a, button, input, textarea {
+    font-family: inherit;
+}
+
+/* ===== 4. 标题使用衬线增强品牌 ===== */
+h1, h2, h3, .brand-title, .logo-text {
+    font-family: var(--font-brand-secondary);
+    font-weight: 700;
+}
+
+/* ===== 5. 特殊元素单独指定 ===== */
+code, pre, kbd, samp {
+    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+/* 按钮等交互元素保持无衬线 */
+button, input, select, textarea {
+    font-family: var(--font-brand-primary);
+}

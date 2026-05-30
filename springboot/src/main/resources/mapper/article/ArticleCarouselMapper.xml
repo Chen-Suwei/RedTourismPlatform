@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.article.ArticleCarouselMapper">
+
+    <select id="selectAll" resultType="com.example.entity.article.ArticleCarousel">
+        SELECT article_carousel.*,
+        article.title AS articleTitle
+        FROM
+        article_carousel
+        LEFT JOIN article ON article_carousel.article_id = article.id
+        <where>
+            <if test="articleId != null"> AND article_carousel.article_id = #{articleId}</if>
+            <if test="articleTitle != null and articleTitle != ''">AND article.title LIKE CONCAT('%', #{articleTitle}, '%')</if>
+        </where>
+        ORDER BY article_carousel.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.entity.article.ArticleCarousel">
+        select * from `scenic_carousel` where id = #{id}
+    </select>
+
+    <delete id="deleteById">
+        delete from `scenic_carousel` where id = #{id}
+    </delete>
+
+    <insert id="insert" parameterType="com.example.entity.article.ArticleCarousel" useGeneratedKeys="true">
+        insert into `article_carousel`
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">id,</if>
+            <if test="articleId != null">article_id,</if>
+            <if test="cover != null">cover,</if>
+        </trim>
+        values
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">#{id},</if>
+            <if test="articleId != null">#{articleId},</if>
+            <if test="cover != null">#{cover},</if>
+        </trim>
+    </insert>
+
+    <update id="updateById" parameterType="com.example.entity.article.ArticleCarousel">
+        update `article_carousel`
+        <set>
+            <if test="id != null">
+                id = #{id},
+            </if>
+            <if test="articleId != null">
+                article_id = #{articleId},
+            </if>
+            <if test="cover != null">
+                cover = #{cover},
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
+</mapper>
