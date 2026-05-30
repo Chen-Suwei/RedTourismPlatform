@@ -32,6 +32,13 @@ vue/.vite/
 Thumbs.db
 *.log
 
+# ---- Archive / Backup ----
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.bak
+
 # ---- Local config (包含真实敏感信息) ----
 config/local/
 springboot/src/main/resources/application-local.yml
